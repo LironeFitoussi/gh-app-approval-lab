@@ -1,0 +1,21 @@
+name: gated-run
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Plan
+        run: echo "plan done, waiting for approval next"
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: gated
+    steps:
+      - name: Apply
+        run: echo "approved by a reviewer, apply runs now"
